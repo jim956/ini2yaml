@@ -1,0 +1,162 @@
+# 3x-ui 全局路由规则：仅代理组 + 规则提供者 + 规则，节点由面板生成，include-all 自动纳入
+proxy-groups:
+- name: 代理
+  type: url-test
+  include-all: true
+  url: http://www.gstatic.com/generate_204
+  interval: 10
+  tolerance: 50
+- name: Adobe
+  type: select
+  proxies:
+  - DIRECT
+  - 代理
+- name: Apple
+  type: select
+  proxies:
+  - DIRECT
+  - 代理
+- name: Bing
+  type: select
+  proxies:
+  - DIRECT
+  - 代理
+- name: Docker
+  type: select
+  proxies:
+  - 代理
+  - DIRECT
+- name: Github
+  type: select
+  proxies:
+  - 代理
+  - DIRECT
+- name: GoogleCN
+  type: select
+  proxies:
+  - DIRECT
+  - 代理
+- name: GoogleFCM
+  type: select
+  proxies:
+  - DIRECT
+  - 代理
+- name: JetBrains
+  type: select
+  proxies:
+  - DIRECT
+  - 代理
+- name: Microsoft
+  type: select
+  proxies:
+  - DIRECT
+  - 代理
+- name: OneDrive
+  type: select
+  proxies:
+  - DIRECT
+  - 代理
+- name: 直连
+  type: select
+  proxies:
+  - DIRECT
+- name: 漏网之鱼
+  type: select
+  proxies:
+  - 代理
+  - DIRECT
+rule-providers:
+  LocalAreaNetwork:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list
+    path: ./ruleset/LocalAreaNetwork.yaml
+    interval: 86400
+  Adobe:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Adobe.list
+    path: ./ruleset/Adobe.yaml
+    interval: 86400
+  Apple:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Apple.list
+    path: ./ruleset/Apple.yaml
+    interval: 86400
+  Bing:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Bing.list
+    path: ./ruleset/Bing.yaml
+    interval: 86400
+  Docker:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Docker.list
+    path: ./ruleset/Docker.yaml
+    interval: 86400
+  Github:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Github.list
+    path: ./ruleset/Github.yaml
+    interval: 86400
+  GoogleFCM:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/GoogleFCM.list
+    path: ./ruleset/GoogleFCM.yaml
+    interval: 86400
+  GoogleCN:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/GoogleCN.list
+    path: ./ruleset/GoogleCN.yaml
+    interval: 86400
+  JetBrains:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/JetBrains.list
+    path: ./ruleset/JetBrains.yaml
+    interval: 86400
+  OneDrive:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/OneDrive.list
+    path: ./ruleset/OneDrive.yaml
+    interval: 86400
+  Microsoft:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Microsoft.list
+    path: ./ruleset/Microsoft.yaml
+    interval: 86400
+  ChinaDomain:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list
+    path: ./ruleset/ChinaDomain.yaml
+    interval: 86400
+  ChinaCompanyIp:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaCompanyIp.list
+    path: ./ruleset/ChinaCompanyIp.yaml
+    interval: 86400
+rules:
+- RULE-SET,LocalAreaNetwork,直连
+- RULE-SET,Adobe,Adobe
+- RULE-SET,Apple,Apple
+- RULE-SET,Bing,Bing
+- RULE-SET,Docker,Docker
+- RULE-SET,Github,Github
+- RULE-SET,GoogleFCM,GoogleFCM
+- RULE-SET,GoogleCN,GoogleCN
+- RULE-SET,JetBrains,JetBrains
+- RULE-SET,OneDrive,OneDrive
+- RULE-SET,Microsoft,Microsoft
+- RULE-SET,ChinaDomain,直连
+- RULE-SET,ChinaCompanyIp,直连
+- GEOIP,CN,直连
+- MATCH,漏网之鱼
