@@ -4,8 +4,8 @@ proxy-groups:
   type: url-test
   include-all: true
   url: http://www.gstatic.com/generate_204
-  interval: 10
-  tolerance: 50
+  interval: 180
+  tolerance: 100
 - name: Adobe
   type: select
   proxies:
