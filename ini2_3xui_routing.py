@@ -60,8 +60,11 @@ for name, rest in rulesets:
         rule_providers[key] = {
             "type": "http",
             "behavior": "classical",
+            # ACL4SSR 的 .list 是纯文本逐行规则，必须声明 format: text，
+            # 否则 mihomo 按 YAML payload 解析会得到空规则集
+            "format": "text",
             "url": rest,
-            "path": f"./ruleset/{key}.yaml",
+            "path": f"./ruleset/{key}.list",
             "interval": 86400,
         }
     rules.append(f"RULE-SET,{key},{name}")

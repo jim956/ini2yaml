@@ -69,80 +69,93 @@ rule-providers:
   LocalAreaNetwork:
     type: http
     behavior: classical
+    format: text
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list
-    path: ./ruleset/LocalAreaNetwork.yaml
+    path: ./ruleset/LocalAreaNetwork.list
     interval: 86400
   Adobe:
     type: http
     behavior: classical
+    format: text
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Adobe.list
-    path: ./ruleset/Adobe.yaml
+    path: ./ruleset/Adobe.list
     interval: 86400
   Apple:
     type: http
     behavior: classical
+    format: text
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Apple.list
-    path: ./ruleset/Apple.yaml
+    path: ./ruleset/Apple.list
     interval: 86400
   Bing:
     type: http
     behavior: classical
+    format: text
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Bing.list
-    path: ./ruleset/Bing.yaml
+    path: ./ruleset/Bing.list
     interval: 86400
   Docker:
     type: http
     behavior: classical
+    format: text
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Docker.list
-    path: ./ruleset/Docker.yaml
+    path: ./ruleset/Docker.list
     interval: 86400
   Github:
     type: http
     behavior: classical
+    format: text
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Github.list
-    path: ./ruleset/Github.yaml
+    path: ./ruleset/Github.list
     interval: 86400
   GoogleFCM:
     type: http
     behavior: classical
+    format: text
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/GoogleFCM.list
-    path: ./ruleset/GoogleFCM.yaml
+    path: ./ruleset/GoogleFCM.list
     interval: 86400
   GoogleCN:
     type: http
     behavior: classical
+    format: text
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/GoogleCN.list
-    path: ./ruleset/GoogleCN.yaml
+    path: ./ruleset/GoogleCN.list
     interval: 86400
   JetBrains:
     type: http
     behavior: classical
+    format: text
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/JetBrains.list
-    path: ./ruleset/JetBrains.yaml
+    path: ./ruleset/JetBrains.list
     interval: 86400
   OneDrive:
     type: http
     behavior: classical
+    format: text
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/OneDrive.list
-    path: ./ruleset/OneDrive.yaml
+    path: ./ruleset/OneDrive.list
     interval: 86400
   Microsoft:
     type: http
     behavior: classical
+    format: text
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Microsoft.list
-    path: ./ruleset/Microsoft.yaml
+    path: ./ruleset/Microsoft.list
     interval: 86400
   ChinaDomain:
     type: http
     behavior: classical
+    format: text
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list
-    path: ./ruleset/ChinaDomain.yaml
+    path: ./ruleset/ChinaDomain.list
     interval: 86400
   ChinaCompanyIp:
     type: http
     behavior: classical
+    format: text
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaCompanyIp.list
-    path: ./ruleset/ChinaCompanyIp.yaml
+    path: ./ruleset/ChinaCompanyIp.list
     interval: 86400
 rules:
 - RULE-SET,LocalAreaNetwork,直连
